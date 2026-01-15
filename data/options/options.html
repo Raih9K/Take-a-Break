@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Options :: Take a Break</title>
+    <link type="text/css" rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <div class="logo"></div>
+    <div class="container">
+      <table>
+        <tr>
+          <td class="title">1. Adjust working hours</td>
+          <td class="content">
+            <input type="time" step="1" name="timefrom">
+            <span>to</span>
+            <input type="time" step="1" name="timeto">
+          </td>
+        </tr>
+        <tr>
+          <td class="title">2. Choose working days</td>
+          <td class="content">
+            <div class="dayinput">
+              <input id="sun" type="checkbox" name="sun">
+              <label for="sun">Sunday</label>
+            </div>
+            <div class="dayinput">
+              <input id="mon" type="checkbox" name="mon" checked>
+              <label for="mon">Monday</label>
+            </div>
+            <div class="dayinput">
+              <input id="tue" type="checkbox" name="tue" checked>
+              <label for="tue">Tuesday</label>
+            </div>
+            <div class="dayinput">
+              <input id="wed" type="checkbox" name="wed" checked>
+              <label for="wed">Wednesday</label>
+            </div>
+            <div class="dayinput">
+              <input id="thu" type="checkbox" name="thu" checked>
+              <label for="thu">Thursday</label>
+            </div>
+            <div class="dayinput">
+              <input id="fri" type="checkbox" name="fri" checked>
+              <label for="fri">Friday</label>
+            </div>
+            <div class="dayinput">
+              <input id="sat" type="checkbox" name="sat">
+              <label for="sat">Saturday</label>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="title">3. Adjust break interval</td>
+          <td class="content">
+            <select id="interval" name="interval">
+              <option value="1">1 min</option>
+              <option value="3">3 min</option>
+              <option value="5">5 min</option>
+              <option value="10">10 min</option>
+              <option value="15">15 min</option>
+              <option value="20">20 min</option>
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+              <option value="60" selected>1 h</option>
+              <option value="120">2 h</option>
+              <option value="180">3 h</option>
+              <option value="240">4 h</option>
+              <option value="300">5 h</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td class="title">4. Choose break duration</td>
+          <td class="content">
+            <select id="duration" name="duration">
+              <option value="1">1 min</option>
+              <option value="3">3 min</option>
+              <option value="5" selected>5 min</option>
+              <option value="10">10 min</option>
+              <option value="15">15 min</option>
+              <option value="20">20 min</option>
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+              <option value="60">1 h</option>
+            </select>
+          </td>
+        </tr>
+        <tr>
+          <td class="title">5. Set notification sound</td>
+          <td class="content">
+            <input type="checkbox" id="notification" name="notification">
+            <label for="notification">Activate sound (only working when option 6(a) is active)</label>
+          </td>
+        </tr>
+        <tr>
+          <td class="title">6. Choose notification type</td>
+          <td class="content">
+            <div class="notificationinput">
+              <input id="tab" type="radio" name="notificationtype" value="tab" checked>
+              <label for="tab">a. Notify me in a new tab</label>
+            </div>
+            <div class="notificationinput">
+              <input id="desktop" type="radio" name="notificationtype" value="desktop">
+              <label for="desktop">b. Notify me using desktop notifications</label>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="title">7. Start | Finish the break & continue</td>
+          <td class="content">
+            <div class="notificationinput">
+              <input id="loopstop" type="radio" name="continuetype" value="loopstop">
+              <label for="loopstop">a. Do nothing with the current break, and wait for the user to decide</label>
+            </div>
+            <div class="notificationinput">
+              <input id="loopstart" type="radio" name="continuetype" value="loopstart">
+              <label for="loopstart">b. Start the current break, and continue to the next break automatically</label>
+            </div>
+            <div class="notificationinput">
+              <input id="loopfinish" type="radio" name="continuetype" value="loopfinish">
+              <label for="loopfinish">c. Finish the current break, and continue to the next break automatically</label>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="title">8. Pomodoro Countdown Timer</td>
+          <td class="content">
+            <input type="checkbox" id="pomodoro" name="pomodoro">
+            <label for="pomodoro">Show countdown timer in popup</label>
+          </td>
+        </tr>
+        <tr>
+          <td class="title">9. Health & Wellness Reminders</td>
+          <td class="content">
+            <div style="margin-bottom: 10px;">
+              <input type="checkbox" id="reminder-water" name="reminder-water">
+              <label for="reminder-water">💧 Water reminder every</label>
+              <select id="water-interval" name="water-interval" style="margin: 0 5px;">
+                <option value="15">15 min</option>
+                <option value="30" selected>30 min</option>
+                <option value="45">45 min</option>
+                <option value="60">1 h</option>
+              </select>
+            </div>
+            <div style="margin-bottom: 10px;">
+              <input type="checkbox" id="reminder-coffee" name="reminder-coffee">
+              <label for="reminder-coffee">☕ Coffee break every</label>
+              <select id="coffee-interval" name="coffee-interval" style="margin: 0 5px;">
+                <option value="60">1 h</option>
+                <option value="90">1.5 h</option>
+                <option value="120" selected>2 h</option>
+              </select>
+            </div>
+            <div style="margin-bottom: 10px;">
+              <input type="checkbox" id="reminder-posture" name="reminder-posture">
+              <label for="reminder-posture">🪑 Posture check every</label>
+              <select id="posture-interval" name="posture-interval" style="margin: 0 5px;">
+                <option value="10">10 min</option>
+                <option value="15">15 min</option>
+                <option value="20" selected>20 min</option>
+                <option value="30">30 min</option>
+              </select>
+            </div>
+            <div style="margin-bottom: 10px;">
+              <input type="checkbox" id="reminder-walking" name="reminder-walking">
+              <label for="reminder-walking">🚶 Walking reminder every</label>
+              <select id="walking-interval" name="walking-interval" style="margin: 0 5px;">
+                <option value="30">30 min</option>
+                <option value="45">45 min</option>
+                <option value="60" selected>1 h</option>
+                <option value="90">1.5 h</option>
+              </select>
+            </div>
+            <div style="margin-bottom: 10px;">
+              <input type="checkbox" id="reminder-freshair" name="reminder-freshair">
+              <label for="reminder-freshair">🌬️ Fresh air reminder every</label>
+              <select id="freshair-interval" name="freshair-interval" style="margin: 0 5px;">
+                <option value="60">1 h</option>
+                <option value="90" selected>1.5 h</option>
+                <option value="120">2 h</option>
+              </select>
+            </div>
+            <div style="margin-bottom: 10px;">
+              <input type="checkbox" id="reminder-salat" name="reminder-salat">
+              <label for="reminder-salat">🕌 Salat (Prayer) reminders</label>
+              <div style="margin-left: 20px; margin-top: 5px;">
+                <small>Times: Fajr (5:00), Dhuhr (13:00), Asr (16:30), Maghrib (19:00), Isha (20:30)</small>
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td class="title">10. Reset to factory settings</td>
+          <td class="content">
+            <input type="button" class="reset" value="RESET">
+          </td>
+        </tr>
+      </table>
+    </div>
+    <script type="text/javascript" src="options.js"></script>
+  </body>
+</html>

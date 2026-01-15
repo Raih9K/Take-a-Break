@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Take a Break</title>
+    <link type="text/css" rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <div class="modern-container">
+
+      <!-- Header with Timer Status -->
+      <div class="header-card">
+        <div class="status-badge" id="status-badge">
+          <span class="status-dot"></span>
+          <span id="status-text">OFF</span>
+        </div>
+        <h2 class="app-title">Take a Break</h2>
+      </div>
+
+      <!-- Countdown Card -->
+      <div class="countdown-card">
+        <div class="countdown-display">
+          <span class="countdown-icon">⏱️</span>
+          <div class="countdown-time">
+            <span id="main-countdown">--:--:--</span>
+            <p id="countdown-label">Until next break</p>
+          </div>
+        </div>
+        <div class="break-info">
+          <span class="info-item">
+            <span class="info-icon">⏰</span>
+            <span id="break-interval">60 min</span>
+          </span>
+          <span class="info-divider">•</span>
+          <span class="info-item">
+            <span class="info-icon">⏳</span>
+            <span id="break-duration">5 min</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Main Controls -->
+      <div class="controls-card">
+        <button id="toggle" class="btn btn-primary">
+          <span class="btn-icon">⏸️</span>
+          <span class="btn-text">INACTIVE</span>
+        </button>
+        <div class="control-row">
+          <button id="ok" class="btn btn-success">
+            <span>▶️ Start</span>
+          </button>
+          <button id="skip" class="btn btn-warning">
+            <span>⏭️ Skip</span>
+          </button>
+          <button id="finish" class="btn btn-info">
+            <span>⏹️ Finish</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Reminders -->
+      <div class="reminders-card">
+        <div class="card-header">
+          <h3>💊 Quick Reminders</h3>
+        </div>
+        <div class="reminder-toggles">
+          <label class="reminder-toggle">
+            <input type="checkbox" id="quick-water">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">💧 Water</span>
+            <span class="toggle-time" id="water-time">30m</span>
+          </label>
+          <label class="reminder-toggle">
+            <input type="checkbox" id="quick-coffee">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">☕ Coffee</span>
+            <span class="toggle-time" id="coffee-time">2h</span>
+          </label>
+          <label class="reminder-toggle">
+            <input type="checkbox" id="quick-posture">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">🪑 Posture</span>
+            <span class="toggle-time" id="posture-time">20m</span>
+          </label>
+          <label class="reminder-toggle">
+            <input type="checkbox" id="quick-walking">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">🚶 Walking</span>
+            <span class="toggle-time" id="walking-time">1h</span>
+          </label>
+          <label class="reminder-toggle">
+            <input type="checkbox" id="quick-freshair">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">🌬️ Fresh Air</span>
+            <span class="toggle-time" id="freshair-time">1.5h</span>
+          </label>
+          <label class="reminder-toggle">
+            <input type="checkbox" id="quick-salat">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">🕌 Salat</span>
+            <span class="toggle-time">5x</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="footer-actions">
+        <button class="action-btn" id="settings-btn">
+          <span class="action-icon">⚙️</span>
+          <span>Settings</span>
+        </button>
+        <button class="action-btn" id="stats-btn">
+          <span class="action-icon">📊</span>
+          <span>Stats</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Comprehensive Settings Modal -->
+    <div id="settings-modal" class="modal" style="display: none;">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>⚙️ Complete Settings</h3>
+          <span class="modal-close">&times;</span>
+        </div>
+        <div class="modal-body">
+
+          <!-- Main Break Timer -->
+          <div class="setting-section">
+            <div class="section-header">
+              <span class="section-icon">⏰</span>
+              <h4>Main Break Timer</h4>
+            </div>
+            <div class="setting-row">
+              <label>Break Interval</label>
+              <select id="modal-interval" class="modal-select">
+                <option value="1">1 min</option>
+                <option value="5">5 min</option>
+                <option value="15">15 min</option>
+                <option value="20">20 min</option>
+                <option value="25">25 min (Pomodoro)</option>
+                <option value="30">30 min</option>
+                <option value="45">45 min</option>
+                <option value="60">1 hour</option>
+                <option value="90">1.5 hours</option>
+                <option value="120">2 hours</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label>Break Duration</label>
+              <select id="modal-duration" class="modal-select">
+                <option value="1">1 min</option>
+                <option value="3">3 min</option>
+                <option value="5">5 min (Pomodoro)</option>
+                <option value="10">10 min</option>
+                <option value="15">15 min</option>
+                <option value="20">20 min</option>
+                <option value="30">30 min</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Pomodoro & Sound -->
+          <div class="setting-section">
+            <div class="section-header">
+              <span class="section-icon">🔔</span>
+              <h4>Display & Sound</h4>
+            </div>
+            <div class="setting-toggle">
+              <label class="toggle-label">
+                <span>⏱️ Show Countdown Timer</span>
+                <input type="checkbox" id="modal-pomodoro" class="toggle-switch">
+              </label>
+            </div>
+            <div class="setting-toggle">
+              <label class="toggle-label">
+                <span>🔊 Enable Notification Sound</span>
+                <input type="checkbox" id="modal-sound" class="toggle-switch">
+              </label>
+            </div>
+          </div>
+
+          <!-- Reminder Intervals -->
+          <div class="setting-section">
+            <div class="section-header">
+              <span class="section-icon">⏲️</span>
+              <h4>Reminder Intervals</h4>
+            </div>
+
+            <div class="interval-row">
+              <span class="interval-label">💧 Water</span>
+              <select id="water-interval-select" class="modal-select-sm">
+                <option value="15">15 min</option>
+                <option value="30">30 min</option>
+                <option value="45">45 min</option>
+                <option value="60">1 hour</option>
+              </select>
+            </div>
+
+            <div class="interval-row">
+              <span class="interval-label">☕ Coffee</span>
+              <select id="coffee-interval-select" class="modal-select-sm">
+                <option value="60">1 hour</option>
+                <option value="90">1.5 hours</option>
+                <option value="120">2 hours</option>
+                <option value="180">3 hours</option>
+              </select>
+            </div>
+
+            <div class="interval-row">
+              <span class="interval-label">🪑 Posture</span>
+              <select id="posture-interval-select" class="modal-select-sm">
+                <option value="10">10 min</option>
+                <option value="15">15 min</option>
+                <option value="20">20 min</option>
+                <option value="30">30 min</option>
+              </select>
+            </div>
+
+            <div class="interval-row">
+              <span class="interval-label">🚶 Walking</span>
+              <select id="walking-interval-select" class="modal-select-sm">
+                <option value="30">30 min</option>
+                <option value="45">45 min</option>
+                <option value="60">1 hour</option>
+                <option value="90">1.5 hours</option>
+              </select>
+            </div>
+
+            <div class="interval-row">
+              <span class="interval-label">🌬️ Fresh Air</span>
+              <select id="freshair-interval-select" class="modal-select-sm">
+                <option value="60">1 hour</option>
+                <option value="90">1.5 hours</option>
+                <option value="120">2 hours</option>
+              </select>
+            </div>
+
+            <div class="interval-info">
+              <span>🕌 Salat: Fixed prayer times (5 daily)</span>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <p class="save-indicator">✓ All changes save automatically</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <script type="text/javascript" src="popup.js"></script>
+  </body>
+</html>

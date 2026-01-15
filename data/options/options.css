@@ -1,0 +1,153 @@
+body {
+  border: 0;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  margin: auto;
+  height: 100%;
+  max-width: 1200px;
+}
+
+body, table, input, select, label {
+  color: #333;
+  font-size: 14px;
+  font-family: system-ui, sans-serif;
+}
+
+table {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  border-spacing: 10px;
+}
+
+input, select {
+  font-weight: 600;
+  vertical-align: middle;
+  box-sizing: border-box;
+  margin: 4px 5px 5px 5px;
+  border: solid 1px rgba(0,0,0,0.25);
+}
+
+select {
+  width: 300px;
+  height: 42px;
+  outline: none;
+  cursor: pointer;
+  text-indent: 5px;
+  background-color: #fff;
+  font-family: monospace;
+}
+
+input[type='time'] {
+  width: 300px;
+  padding: 10px;
+  outline: none;
+  font-size: 13px;
+  text-align: left;
+  font-family: monospace;
+  border: solid 1px rgba(0,0,0,0.25);
+}
+
+input[type='button'] {
+  height: 42px;
+  width: 600px;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+  letter-spacing: 1px;
+  font-weight: normal;
+  background-color: rgba(0,0,0,0.01);
+  transition: 300ms ease background-color;
+}
+
+input[type='button']:hover {
+  background-color: rgba(0,0,0,0.05);
+}
+
+input[type='radio'] {
+  cursor: pointer;
+}
+
+input.reset {
+  font-weight: 600;
+}
+
+label {
+  padding: 5px 0;
+  cursor: pointer;
+  user-select: none;
+  display: inline-block;
+}
+
+.title {
+  width: 250px;
+  font-size: 13px;
+  min-width: 150px;
+  border-right: solid 1px rgba(0,0,0,0.1);
+}
+
+.container {
+  margin: auto;
+  padding: 0 10px;
+  max-width: 1000px;
+  box-sizing: border-box;
+}
+
+.content {
+  padding: 5px;
+}
+
+.content span {
+  padding: 5px;
+  display: inline-block;
+}
+
+.dayinput, .notificationinput {
+  border: 0;
+  margin: 1px;
+  padding: 1px 0;
+}
+
+.logo {
+  width: 100%;
+  height: 128px;
+  border-bottom: solid 1px rgba(0,0,0,0.1);
+  background: url('../icons/128.png') no-repeat center center;
+  background-size: 64px;
+}
+
+@media (prefers-color-scheme: dark) {
+  html, body {
+    color: #ebebeb;
+    color-scheme: dark;
+    background-color: #1e1e1e;
+  }
+  .container {
+    color: #ebebeb;
+    background-color: #1e1e1e;
+  }
+  .container input,
+  .container select {
+    background-color: #1e1e1e;
+    border-color: rgb(255 255 255 / 25%);
+  }
+  .container input, 
+  .container label,
+  .container table, 
+  .container select {
+    color: #ebebeb;
+  }
+  .container .title {
+    border-color: rgb(255 255 255 / 10%);
+  }
+  .container input[type='button']:hover {
+    background-color: rgb(255 255 255 / 10%);
+  }
+  .logo {
+    border-bottom-color: rgb(255 255 255 / 10%);
+  }
+}
