@@ -74,8 +74,8 @@ var config = {
       if (finish) finish.click();
     }
   },
+  "timer": null,
   "render": function (e) {
-    // New UI elements
     const toggle = document.getElementById("toggle");
     const statusBadge = document.getElementById("status-badge");
     const statusText = document.getElementById("status-text");
@@ -83,91 +83,89 @@ var config = {
     const countdownLabel = document.getElementById("countdown-label");
     const breakInterval = document.getElementById("break-interval");
     const breakDuration = document.getElementById("break-duration");
-    const container = document.querySelector(".modern-container");
-    const btnText = toggle.querySelector(".btn-text");
-    const btnIcon = toggle.querySelector(".btn-icon");
-    /*  */
-    config.loopstop = e.loopstop;
-    config.loopstart = e.loopstart;
-    config.loopfinish = e.loopfinish;
-    /*  */
-    // Update status
-    if (e.state === "ON") {
-      statusBadge.classList.add("active");
-      statusText.textContent = "ACTIVE";
-      btnText.textContent = "ACTIVE";
-      btnIcon.textContent = "▶️";
-      toggle.style.background = "linear-gradient(135deg, #56ab2f 0%, #a8e063 100%)";
+    const btnText = toggle ? toggle.querySelector(".btn-text") : null;
+
+    const isActive = e.state === "ON";
+    if (isActive) {
+      if (statusBadge) statusBadge.classList.add("active");
+      if (statusText) statusText.textContent = "ACTIVE";
+      if (btnText) btnText.textContent = "STOP SESSION";
+      if (toggle) toggle.style.background = "#ff3b30";
     } else {
-      statusBadge.classList.remove("active");
-      statusText.textContent = "OFF";
-      btnText.textContent = "INACTIVE";
-      btnIcon.textContent = "⏸️";
-      toggle.style.background = "linear-gradient(135deg, #667eea 0%, #764ba2 100%)";
+      if (statusBadge) statusBadge.classList.remove("active");
+      if (statusText) statusText.textContent = "OFF";
+      if (btnText) btnText.textContent = "START SESSION";
+      if (toggle) toggle.style.background = "#0066ff";
     }
-    /*  */
-    // Update countdown
-    if (e.countdown && e.countdown > 0 && e.state === "ON") {
-      const hours = Math.floor(e.countdown / 3600);
-      const minutes = Math.floor((e.countdown % 3600) / 60);
-      const seconds = e.countdown % 60;
-      const timeStr = (hours > 0 ? hours + ':' : '') + String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
-      mainCountdown.textContent = timeStr;
-      countdownLabel.textContent = "Until next break";
-    } else {
-      mainCountdown.textContent = "--:--:--";
-      countdownLabel.textContent = e.state === "ON" ? "Timer running..." : "Inactive";
+
+    if (config.timer) clearInterval(config.timer);
+    let current = e.countdown || 0;
+    if (current <= 0 && e.alert && e.now && e.alert > e.now && isActive) {
+      current = Math.floor((e.alert - e.now) / 1000);
     }
-    /*  */
-    // Update break info from settings
-    if (e.interval) {
-      const intervalMin = e.interval;
-      if (intervalMin >= 60) {
-        breakInterval.textContent = (intervalMin / 60) + "h";
+
+    if (current > 0 && isActive) {
+      const updateDisplay = (s) => {
+        const hh = Math.floor(s / 3600);
+        const mm = Math.floor((s % 3600) / 60);
+        const ss = s % 60;
+        if (mainCountdown) mainCountdown.textContent = (hh > 0 ? hh + ':' : '') + String(mm).padStart(2, '0') + ':' + String(ss).padStart(2, '0');
+      };
+      updateDisplay(current);
+
+      // Determine label based on category
+      let label = "Focusing...";
+      if (e.category && e.category !== "general") {
+        const catMap = {
+          "water": "Break for Water 💧",
+          "coffee": "Coffee Break ☕",
+          "posture": "Posture Check 🪑",
+          "walking": "Short Walk 🚶",
+          "freshair": "Fresh Air 🌬️",
+          "salat": "Salat Break 🕌"
+        };
+        label = "Next: " + (catMap[e.category] || e.category);
       } else {
-        breakInterval.textContent = intervalMin + "min";
+        label = "Next: Health Break 🧘";
       }
+      if (countdownLabel) countdownLabel.textContent = label;
+      config.timer = setInterval(() => {
+        current--;
+        if (current <= 0) {
+          clearInterval(config.timer);
+          background.send("load");
+        } else updateDisplay(current);
+      }, 1000);
+    } else {
+      if (mainCountdown) mainCountdown.textContent = "00:00:00";
+      if (countdownLabel) countdownLabel.textContent = isActive ? "Preparing..." : "Session Idle";
     }
-    /*  */
-    // Load quick reminder states
+
+    if (breakInterval) breakInterval.textContent = (e.interval || 60) + "m";
+    if (breakDuration) breakDuration.textContent = (e.break && e.break.duration ? e.break.duration : 5) + "m";
     loadQuickReminders();
   },
   "load": function () {
-    const ok = document.getElementById("ok");
-    const skip = document.getElementById("skip");
-    const toggle = document.getElementById("toggle");
-    const finish = document.getElementById("finish");
+    ["ok", "skip", "toggle", "finish"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", () => background.send(id));
+    });
+
     const settingsBtn = document.getElementById("settings-btn");
+    if (settingsBtn) settingsBtn.addEventListener("click", modal.open);
+
     const statsBtn = document.getElementById("stats-btn");
-    /*  */
-    // Main controls
-    ok.addEventListener("click", function (e) {background.send("ok")});
-    skip.addEventListener("click", function (e) {background.send("skip")});
-    toggle.addEventListener("click", function (e) {background.send("toggle")});
-    finish.addEventListener("click", function (e) {background.send("finish")});
-    /*  */
-    // Settings button
-    if (settingsBtn) {
-      settingsBtn.addEventListener("click", modal.open);
-    }
-    /*  */
-    // Stats button (placeholder)
-    if (statsBtn) {
-      statsBtn.addEventListener("click", function() {
-        alert("📊 Statistics feature coming soon!");
-      });
-    }
-    /*  */
-    // Quick reminder toggles
+    if (statsBtn) statsBtn.addEventListener("click", () => chrome.runtime.openOptionsPage());
+
     setupQuickReminderToggles();
-    /*  */
     background.send("load");
     window.removeEventListener("load", config.load, false);
   },
   "notifications": {
     "action": function (e) {
       if (e) {
-        if (e.action === "stop") config.loop.stop();
+        if (e.action === "stop") config.notifications.sound.stop();
+        else if (e.action === "play") config.notifications.sound.play();
         else if (e.action === "start") config.loop.start();
         else if (e.action === "finish") config.loop.finish();
       }
@@ -218,15 +216,8 @@ function setupQuickReminderToggles() {
 }
 
 function saveQuickReminder(category, enabled) {
-  // Get current settings first
-  background.send("get-settings");
-  // Will update when settings received
-  setTimeout(() => {
-    if (modal.settings && modal.settings.reminders && modal.settings.reminders[category]) {
-      modal.settings.reminders[category].enabled = enabled;
-      background.send("store", {"data": modal.settings});
-    }
-  }, 100);
+  // Use the new direct listener in common.js
+  background.send("update-reminder", {category: category, enabled: enabled});
 }
 
 function renderQuickReminders(settings) {
@@ -327,7 +318,7 @@ var modal = {
     /*  */
     // Load Pomodoro
     if (pomoCheckbox && settings.pomodoro) {
-      pomoCheckbox.checked = settings.pomodoro.showCountdown || false;
+      pomoCheckbox.checked = settings.pomodoro.enabled || settings.pomodoro.showCountdown || false;
     }
     /*  */
     // Load reminder toggles
@@ -378,15 +369,10 @@ var modal = {
     if (soundCheckbox) modal.settings.sound = soundCheckbox.checked;
     /*  */
     // Save Pomodoro
-    if (pomoCheckbox) modal.settings.pomodoro.showCountdown = pomoCheckbox.checked;
-    /*  */
-    // Save reminder toggles
-    if (waterCheckbox) modal.settings.reminders.water.enabled = waterCheckbox.checked;
-    if (coffeeCheckbox) modal.settings.reminders.coffee.enabled = coffeeCheckbox.checked;
-    if (postureCheckbox) modal.settings.reminders.posture.enabled = postureCheckbox.checked;
-    if (walkingCheckbox) modal.settings.reminders.walking.enabled = walkingCheckbox.checked;
-    if (freshairCheckbox) modal.settings.reminders.freshair.enabled = freshairCheckbox.checked;
-    if (salatCheckbox) modal.settings.reminders.salat.enabled = salatCheckbox.checked;
+    if (pomoCheckbox) {
+      modal.settings.pomodoro.enabled = pomoCheckbox.checked;
+      modal.settings.pomodoro.showCountdown = pomoCheckbox.checked;
+    }
     /*  */
     // Save reminder intervals
     if (waterIntSelect) modal.settings.reminders.water.interval = parseInt(waterIntSelect.value);
@@ -409,26 +395,23 @@ var modal = {
     }
     /*  */
     // Close modal
-    if (modalClose) {
-      modalClose.addEventListener("click", modal.close);
+    const close = document.querySelector(".modal-close");
+    if (close) {
+      close.addEventListener("click", modal.close);
     }
-    /*  */
-    // Close on overlay click
-    if (modalOverlay) {
-      modalOverlay.addEventListener("click", function (e) {
-        if (e.target === modalOverlay) {
-          modal.close();
-        }
-      });
-    }
+    window.addEventListener("click", function (e) {
+      if (e.target.id === "settings-modal") {
+        modal.close();
+      }
+    });
     /*  */
     // Auto-save on any control change
-    const toggles = document.querySelectorAll(".toggle-switch");
+    const toggles = document.querySelectorAll(".ios-switch");
     toggles.forEach(function (toggle) {
       toggle.addEventListener("change", modal.save);
     });
     /*  */
-    const selects = document.querySelectorAll(".modal-select, .modal-select-sm");
+    const selects = document.querySelectorAll(".custom-select, .custom-select-sm");
     selects.forEach(function (select) {
       select.addEventListener("change", modal.save);
     });

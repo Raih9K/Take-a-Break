@@ -6,6 +6,7 @@
   "name": "Take a Break",
   "offline_enabled": true,
   "description": "Reminds you to take a break at a customizable time frame.",
+  "homepage_url": "https://github.com/Take-a-Break/extension",
   "commands": {
     "_execute_action": {}
   },

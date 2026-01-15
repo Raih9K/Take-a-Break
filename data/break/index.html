@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Break Time | Take a Break</title>
+    <style>
+        :root {
+            --primary: #0066ff;
+            --bg: #000000;
+            --text: #ffffff;
+            --accent: #34c759;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            max-width: 600px;
+            padding: 40px;
+            animation: fadeIn 1s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+        p {
+            font-size: 20px;
+            color: #86868b;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+        .timer {
+            font-size: 72px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 48px;
+            font-variant-numeric: tabular-nums;
+        }
+        .actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+        button {
+            padding: 16px 32px;
+            border-radius: 30px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            background: #005ce6;
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        .background-blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0,102,255,0.2) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            z-index: -1;
+            filter: blur(50px);
+        }
+        .blob-1 { top: -100px; left: -100px; }
+        .blob-2 { bottom: -100px; right: -100px; }
+    </style>
+</head>
+<body>
+    <div class="background-blob blob-1"></div>
+    <div class="background-blob blob-2"></div>
+
+    <div class="container">
+        <div class="icon">🌿</div>
+        <h1>Time for a Break</h1>
+        <p id="message">Focus session complete. Step away, stretch, and breathe for a moment.</p>
+
+        <div class="timer" id="timer">05:00</div>
+
+        <div class="actions">
+            <button class="btn-secondary" id="skip">Skip Break</button>
+            <button class="btn-primary" id="finish">Done</button>
+        </div>
+    </div>
+
+    <audio id="alarm-sound" loop>
+        <source src="../sound/alarm.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="index.js"></script>
+</body>
+</html>
