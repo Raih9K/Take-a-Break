@@ -46,32 +46,9 @@
           </div>
         </section>
 
-        <!-- Quick Reminder Dots -->
-        <section class="reminder-dock">
-          <label class="dot-toggle" title="Water (💧)">
-            <input type="checkbox" id="quick-water">
-            <span class="emoji-icon">💧</span>
-          </label>
-          <label class="dot-toggle" title="Coffee (☕)">
-            <input type="checkbox" id="quick-coffee">
-            <span class="emoji-icon">☕</span>
-          </label>
-          <label class="dot-toggle" title="Posture (🪑)">
-            <input type="checkbox" id="quick-posture">
-            <span class="emoji-icon">🪑</span>
-          </label>
-          <label class="dot-toggle" title="Walking (🚶)">
-            <input type="checkbox" id="quick-walking">
-            <span class="emoji-icon">🚶</span>
-          </label>
-          <label class="dot-toggle" title="Air (🌬️)">
-            <input type="checkbox" id="quick-freshair">
-            <span class="emoji-icon">🌬️</span>
-          </label>
-          <label class="dot-toggle" title="Salat (🕌)">
-            <input type="checkbox" id="quick-salat">
-            <span class="emoji-icon">🕌</span>
-          </label>
+        <!-- Quick Reminder Dots - Dynamically populated -->
+        <section class="reminder-dock" id="reminder-dock">
+          <!-- Will be filled by JavaScript with enabled reminders only -->
         </section>
 
         <!-- Bottom Menu -->
@@ -94,30 +71,7 @@
           </div>
 
           <div class="modal-body-scroll">
-            <!-- Break Settings Card -->
-            <div class="pref-card">
-              <div class="card-title">⏰ Timer Cycle</div>
-              <div class="pref-row">
-                <span>Interval</span>
-                <select id="modal-interval" class="custom-select">
-                  <option value="25">25 min</option>
-                  <option value="45">45 min</option>
-                  <option value="60">1 hour</option>
-                  <option value="90">1.5 hours</option>
-                  <option value="120">2 hours</option>
-                </select>
-              </div>
-              <div class="pref-row">
-                <span>Duration</span>
-                <select id="modal-duration" class="custom-select">
-                  <option value="5">5 min</option>
-                  <option value="10">10 min</option>
-                  <option value="15">15 min</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Display & Sound Card -->
+            <!-- Health Reminders Intervals Card -->
             <div class="pref-card">
               <div class="card-title">🔔 Desktop Experience</div>
               <label class="pref-row toggle-row">

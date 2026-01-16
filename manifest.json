@@ -6,7 +6,6 @@
   "name": "Take a Break",
   "offline_enabled": true,
   "description": "Reminds you to take a break at a customizable time frame.",
-  "homepage_url": "https://github.com/Take-a-Break/extension",
   "commands": {
     "_execute_action": {}
   },
@@ -17,6 +16,9 @@
     "alarms",
     "storage",
     "notifications"
+  ],
+  "host_permissions": [
+    "https://api.aladhan.com/*"
   ],
   "action": {
     "default_title": "Take a Break",
@@ -34,5 +36,9 @@
     "48": "data/icons/48.png",
     "64": "data/icons/64.png",
     "128": "data/icons/128.png"
+  },
+  "options_ui": {
+    "page": "data/options/options.html",
+    "open_in_tab": true
   }
 }

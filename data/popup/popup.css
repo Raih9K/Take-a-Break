@@ -148,17 +148,26 @@ html, body {
 .btn-sub {
   flex: 1;
   padding: 10px;
-  border: 1px solid var(--border);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 10px;
-  background: white;
-  font-size: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 18px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: all 0.2s ease;
 }
 
-.btn-sub:hover { background: var(--bg-sub); }
+.btn-sub:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
 
-/* Reminder Dock */
+.btn-sub:active {
+  transform: scale(0.95);
+}
+
+/* Old Reminder Dock (keeping for compatibility) */
 .reminder-dock {
   display: flex;
   justify-content: space-between;
@@ -175,6 +184,16 @@ html, body {
 .dot-toggle input { display: none; }
 .emoji-icon { font-size: 18px; filter: grayscale(1); opacity: 0.3; transition: 0.2s; }
 .dot-toggle input:checked + .emoji-icon { filter: grayscale(0); opacity: 1; transform: scale(1.2); }
+
+/* Paused state */
+.dot-toggle.paused {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dot-toggle.paused .emoji-icon {
+  filter: grayscale(100%);
+}
 
 /* Bottom Bar */
 .bottom-bar {
